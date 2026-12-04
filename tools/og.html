@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>og image source (1200x630)</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+KR:wght@300;400;600&display=swap">
+<style>
+  html, body { margin: 0; }
+  body { width: 1200px; height: 630px; overflow: hidden; background: #0b4fcb; color: #fff; font-family: "IBM Plex Sans KR", "Apple SD Gothic Neo", sans-serif; word-break: keep-all; position: relative; }
+  .text { position: absolute; left: 84px; top: 40px; width: 760px; }
+  .face { font-weight: 300; font-size: 196px; line-height: 1; margin-left: -8px; }
+  h1 { margin: 6px 0 22px; font-weight: 300; font-size: 60px; line-height: 1.28; letter-spacing: -0.01em; }
+  .when { font-weight: 600; font-size: 34px; line-height: 1.4; }
+  .when span { font-weight: 400; }
+  .code { margin-top: 18px; color: #cfe0ff; font: 400 21px/1.5 "IBM Plex Mono", monospace; }
+  canvas { position: absolute; image-rendering: pixelated; }
+</style>
+</head>
+<body>
+  <div class="text">
+    <div class="face">:(</div>
+    <h1>전병우의 20대가<br>곧 종료됩니다</h1>
+    <div class="when">2026.12.18 (금) 19:00 <span>· 제이엔터 강남 파티룸</span></div>
+    <div class="code">중지 코드: TWENTIES_END_OF_LIFE</div>
+  </div>
+<script>
+  var PAL = { o: '#e8794a', k: '#1b1410', w: '#ffffff', y: '#ffd84d', r: '#ef4b4b', g: '#39b56a', s: '#c3d6ea', f: '#d9912b', c: '#f1d6a0' };
+  var BODY = ['..oooooooooo..', '..oooooooooo..', '..ookooookoo..', '..ookooookoo..', 'oooooooooooooo', 'oooooooooooooo', '..oooooooooo..', '..oooooooooo..', '..o.o....o.o..', '..o.o....o.o..'];
+  var ART = {
+    shades: ['kwkkkkkk', 'kkk..kkk'],
+    hat: ['..ww..', '..yy..', '..rr..', '.yyyy.', '.rrrr.', 'yyyyyy'],
+    fish: ['..sss...s', '.skssssss', '.syyyysss', '..sss...s'],
+    beer: ['www..', 'www..', 'yyyss', 'yyy.s', 'yyyss', 'yyy..'],
+    pizza: ['ccccc', 'yryyy', '.yyr.', '.yyy.', '..y..']
+  };
+  function paint(ctx, rows, ox, oy) {
+    for (var y = 0; y < rows.length; y++) for (var x = 0; x < rows[y].length; x++) {
+      var ch = rows[y][x];
+      if (ch === '.') continue;
+      ctx.fillStyle = PAL[ch];
+      ctx.fillRect(ox + x, oy + y, 1, 1);
+    }
+  }
+  function critter(left, top, scale, v, tilt, flip) {
+    var cv = document.createElement('canvas');
+    cv.width = 19; cv.height = 16;
+    cv.style.cssText = 'left:' + left + 'px;top:' + top + 'px;width:' + 19 * scale + 'px;height:' + 16 * scale + 'px;transform:rotate(' + tilt + 'deg) scaleX(' + (flip ? -1 : 1) + ')';
+    var ctx = cv.getContext('2d');
+    paint(ctx, BODY, 0, 6);
+    if (v.shades) paint(ctx, ART.shades, 3, 8);
+    if (v.hat) paint(ctx, ART.hat, 4, 0);
+    if (v.fish) paint(ctx, ART.fish, 2, 2);
+    if (v.item === 'beer') paint(ctx, ART.beer, 14, 7);
+    if (v.item === 'pizza') paint(ctx, ART.pizza, 14, 8);
+    document.body.appendChild(cv);
+  }
+  critter(850, 150, 15, { hat: true, item: 'beer' }, -6, false);
+  critter(700, 44, 7, { shades: true }, 8, true);
+  critter(1010, 440, 8, { fish: true }, 7, true);
+  critter(790, 470, 6, { item: 'pizza' }, -9, false);
+</script>
+</body>
+</html>
